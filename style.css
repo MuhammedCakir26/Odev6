@@ -1,0 +1,114 @@
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b1120; /* Tarayıcıda gözü yormayan koyu tema */
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
+    padding: 2.5rem 1rem;
+    line-height: 1.5;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #10b981; /* Doğa teması için canlı yeşil */
+    font-weight: 800;
+}
+
+/* Grid Düzeni (Ödev Maddeleri: auto-fit, minmax, gap, repeat) */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Kart Tasarımı */
+.card {
+    background-color: #1e293b;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid #334155;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.card-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #94a3b8;
+}
+
+/* Hover Efekti (Ödev Gereksinimi) */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    border-color: #10b981;
+    cursor: pointer;
+}
+
+/* Büyük Kart (card-large) - Ödev Gereksinimi */
+@media (min-width: 768px) {
+    .card-large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+    
+    .card-large .card-img {
+        height: 500px;
+    }
+}
+
+/* Responsive Kuralları */
+
+/* Mobil (640px ve altı) */
+@media (max-width: 640px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-large {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Masaüstü (1025px ve üzeri) */
+@media (min-width: 1025px) {
+    .gallery-container {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
